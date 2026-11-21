@@ -4,6 +4,8 @@
 **see it on a real PR: [#1](https://github.com/sjgant80-hub/seam-check/pull/1)** — the bot's
 first words were "you already own this."
 
+This repository is a cell of the [estate genome](https://sjgant80-hub.github.io/estate-genome/): its `seed.json` and `genome/` hooks pass the four-trait birth check on every push.
+
 A GitHub Action that collapses a pull request's intent against your org's **own repos** —
 and says **"you already own this"** in the thread, before the merge.
 

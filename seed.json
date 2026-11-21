@@ -1,0 +1,119 @@
+{
+  "genome": "1",
+  "name": "seam-check",
+  "kind": "repo",
+  "purpose": "A GitHub Action that checks a pull request's stated intent against the organisation's own repositories and says, before the merge, whether the org already owns this, partly owns it, or it is new.",
+  "lane": {
+    "id": "pr-ownership-check",
+    "accepts": "a pull request title and body that state an intent of two or more words, and the org's repositories as {name, desc} entries",
+    "refuses": "a pull request whose title is a label rather than an intent, or no list of the org's repositories"
+  },
+  "interface": {
+    "in": "{title, body, shadow}: the PR text and the org's repositories; to judge, a claim: already-owned, partly-owned or novel",
+    "out": "the verdict with the repositories that cover the intent and their support, and the PR comment"
+  },
+  "judge": {
+    "what": "a claimed ownership verdict for a pull request is right when seam-check's own checkOf() gives the same verdict against the same repositories",
+    "run": "node genome/judge.mjs",
+    "cases": {
+      "good": {
+        "title": "gate my build with mutation and fuzz to kill test theatre",
+        "body": "",
+        "shadow": [
+          {
+            "name": "witnessy",
+            "desc": "gate build mutation fuzz test theatre tool",
+            "url": "https://x/witnessy"
+          },
+          {
+            "name": "payflow",
+            "desc": "payment processing checkout flow engine",
+            "url": "https://x/payflow"
+          },
+          {
+            "name": "meshy",
+            "desc": "sovereign mesh transport"
+          }
+        ],
+        "claim": "already-owned"
+      },
+      "bad": {
+        "title": "gate my build with mutation and fuzz to kill test theatre",
+        "body": "",
+        "shadow": [
+          {
+            "name": "witnessy",
+            "desc": "gate build mutation fuzz test theatre tool",
+            "url": "https://x/witnessy"
+          },
+          {
+            "name": "payflow",
+            "desc": "payment processing checkout flow engine",
+            "url": "https://x/payflow"
+          },
+          {
+            "name": "meshy",
+            "desc": "sovereign mesh transport"
+          }
+        ],
+        "claim": "novel"
+      }
+    }
+  },
+  "boundary": {
+    "run": "node genome/lane.mjs",
+    "inLane": {
+      "title": "add payment processing to the checkout flow",
+      "body": "",
+      "shadow": [
+        {
+          "name": "witnessy",
+          "desc": "gate build mutation fuzz test theatre tool",
+          "url": "https://x/witnessy"
+        },
+        {
+          "name": "payflow",
+          "desc": "payment processing checkout flow engine",
+          "url": "https://x/payflow"
+        },
+        {
+          "name": "meshy",
+          "desc": "sovereign mesh transport"
+        }
+      ]
+    },
+    "outOfLane": {
+      "title": "Fix",
+      "body": "",
+      "shadow": [
+        {
+          "name": "witnessy",
+          "desc": "gate build mutation fuzz test theatre tool",
+          "url": "https://x/witnessy"
+        },
+        {
+          "name": "payflow",
+          "desc": "payment processing checkout flow engine",
+          "url": "https://x/payflow"
+        },
+        {
+          "name": "meshy",
+          "desc": "sovereign mesh transport"
+        }
+      ]
+    },
+    "escalate": "kar"
+  },
+  "health": {
+    "run": "node genome/health.mjs"
+  },
+  "tombstone": {
+    "apply": "node genome/tombstone.mjs apply",
+    "restore": "node genome/tombstone.mjs restore"
+  },
+  "provenance": {
+    "repo": "sjgant80-hub/seam-check",
+    "by": "Kar, for Simon Gant",
+    "born": "2026-11-21"
+  }
+}
